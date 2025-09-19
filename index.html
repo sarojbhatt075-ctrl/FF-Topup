@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOP-UP NEPAL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #252525;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+            /* New background image and properties */
+            background-image: url('https://i.ibb.co/3k5fHjM/freefire-background.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        /* Overlay for text readability */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(2px);
+            z-index: -1;
+        }
+        .container {
+            width: 100%;
+            max-width: 28rem;
+            background: rgba(26, 26, 26, 0.85); /* Slightly transparent to see background */
+            border: 1px solid #333;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .form-control {
+            background-color: #333;
+            border: 1px solid #444;
+            color: #fff;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: #60bb46; /* Changed focus color to eSewa green */
+            box-shadow: 0 0 0 2px rgba(96, 187, 70, 0.5);
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+        }
+        .btn-esewa {
+            background: #60bb46;
+            color: #fff;
+        }
+        .option-card {
+            background-color: #2b2b2b;
+            border: 1px solid #444;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .option-card:hover {
+            background-color: #333;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+        .option-card.selected {
+            border-color: #60bb46; /* Changed selected border to eSewa green */
+            background-color: #3a3a3a;
+            box-shadow: 0 0 0 2px #60bb46;
+        }
+        /* Style for the custom message box and QR modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0s, opacity 0.3s ease;
+        }
+        .modal-overlay.visible {
+            visibility: visible;
+            opacity: 1;
+        }
+        .modal-box {
+            background-color: #1a1a1a;
+            color: #fff;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            max-width: 90%;
+            text-align: center;
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.visible .modal-box {
+            transform: scale(1);
+        }
+        .modal-box img {
+            max-width: 250px;
+            height: auto;
+            margin: 0 auto 1.5rem;
+            border-radius: 0.5rem;
+        }
+        .modal-box button {
+            background-color: #60bb46; /* Changed button color to eSewa green */
+            color: #fff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .modal-box button:hover {
+            background-color: #52a33c;
+        }
+        .package-name {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+    <div class="overlay"></div>
+
+    <div class="container mx-auto p-6 space-y-6">
+        <h1 class="text-3xl sm:text-4xl font-bold text-center">
+            TOP-UP NEPAL
+        </h1>
+        <p class="text-center text-sm sm:text-base text-gray-400">
+            Top-up your Free Fire account in seconds with Nepali currency via UID.
+        </p>
+
+        <div class="space-y-4">
+            <label for="uid" class="block text-left text-sm font-medium">Player UID</label>
+            <input type="text" id="uid" placeholder="Enter your 8-12 digit UID" class="w-full form-control" required>
+        </div>
+
+        <div class="space-y-4">
+            <label for="packages" class="block text-left text-sm font-medium">Select Diamonds or Membership</label>
+            <div id="packages" class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                </div>
+        </div>
+
+        <div class="space-y-4 pt-4">
+            <button id="esewa-btn" class="w-full btn btn-esewa">Pay with Esewa</button>
+        </div>
+    </div>
+
+    <div id="qr-modal-overlay" class="modal-overlay">
+        <div id="qr-modal-box" class="modal-box">
+            <h3 id="modal-title" class="text-2xl font-bold mb-4"></h3>
+            <div id="modal-content-container"></div>
+            <button onclick="hideModal()" class="mt-4">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Data for diamond and membership packages
+        const packages = [
+            { name: "50 Diamonds", price: 40, type: "diamond" },
+            { name: "100 Diamonds", price: 85, type: "diamond" },
+            { name: "310 Diamonds", price: 280, type: "diamond" },
+            { name: "520 Diamonds", price: 580, type: "diamond" },
+            { name: "1060 Diamonds", price: 995, type: "diamond" },
+            { name: "2180 Diamonds", price: 2050, type: "diamond" },
+            { name: "Weekly Lite Membership", price: 80, type: "membership" },
+            { name: "Weekly Membership", price: 230, type: "membership" },
+            { name: "Monthly Membership", price: 1000, type: "membership" },
+        ];
+
+        let selectedPackage = null;
+        
+        const packagesContainer = document.getElementById('packages');
+        const uidInput = document.getElementById('uid');
+        const esewaBtn = document.getElementById('esewa-btn');
+        
+        const qrModalOverlay = document.getElementById('qr-modal-overlay');
+        const modalTitle = document.getElementById('modal-title');
+        const modalContentContainer = document.getElementById('modal-content-container');
+
+        // Function to show the custom modal
+        function showModal(title, contentHTML) {
+            modalTitle.textContent = title;
+            modalContentContainer.innerHTML = contentHTML;
+            qrModalOverlay.classList.add('visible');
+
+            // Attach event listener for the new buttons
+            const submitBtn = document.getElementById('submit-screenshot-btn');
+            if(submitBtn) {
+                submitBtn.addEventListener('click', handleScreenshotSubmit);
+            }
+
+            const downloadBtn = document.getElementById('download-qr-btn');
+            if(downloadBtn) {
+                downloadBtn.addEventListener('click', downloadQRCode);
+            }
+        }
+
+        // Function to hide the custom modal
+        function hideModal() {
+            qrModalOverlay.classList.remove('visible');
+        }
+
+        // Generate the package cards dynamically
+        function renderPackages() {
+            packages.forEach(pkg => {
+                const card = document.createElement('div');
+                card.className = `option-card`;
+                let contentHTML = '';
+                if (pkg.type === 'diamond') {
+                    contentHTML = `<span class="text-xl">💎</span>
+                                   <p class="text-xl font-bold">${pkg.name}</p>`;
+                } else if (pkg.type === 'membership') {
+                    contentHTML = `<p class="text-xl font-bold">${pkg.name}</p>`;
+                } else {
+                    contentHTML = `<p class="text-xl font-bold">${pkg.name}</p>`;
+                }
+                card.innerHTML = `
+                    <div class="flex flex-col items-center justify-center">
+                        ${contentHTML}
+                    </div>
+                    <p class="text-sm text-gray-400">Rs. ${pkg.price}</p>
+                `;
+                card.addEventListener('click', () => selectPackage(card, pkg));
+                packagesContainer.appendChild(card);
+            });
+        }
+
+        // Handle package selection
+        function selectPackage(card, pkg) {
+            // Remove 'selected' class from all cards
+            document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+            // Add 'selected' class to the clicked card
+            card.classList.add('selected');
+            selectedPackage = pkg;
+        }
+
+        // Handle the screenshot submission
+        function handleScreenshotSubmit() {
+            const screenshotInput = document.getElementById('screenshot-upload');
+            if (screenshotInput && screenshotInput.files.length > 0) {
+                showModal('Success', '<p class="text-green-400">Screenshot uploaded successfully! We will verify your payment shortly.</p>');
+            } else {
+                showModal('Error', '<p class="text-red-500">Please select a screenshot to upload.</p>');
+            }
+        }
+
+        // Function to download the QR code
+        function downloadQRCode() {
+            const qrImageUrl = 'https://i.supaimg.com/19e858c4-54a1-493d-865d-8457c5076a3c.jpg';
+            const link = document.createElement('a');
+            link.href = qrImageUrl;
+            link.download = 'eSewa_QR_Code.jpg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Handle payment logic
+        function handlePayment() {
+            const uid = uidInput.value.trim();
+
+            if (!uid || uid.length < 8) {
+                showModal('Error', '<p class="text-red-500">Please enter a valid Player UID.</p>');
+                return;
+            }
+
+            if (!selectedPackage) {
+                showModal('Error', '<p class="text-red-500">Please select a top-up package or membership.</p>');
+                return;
+            }
+
+            // The QR code for payment
+            const qrImageUrl = 'https://i.supaimg.com/19e858c4-54a1-493d-865d-8457c5076a3c.jpg';
+
+            const qrContent = `
+                <p>Scan the QR code below to pay Rs. ${selectedPackage.price}.</p>
+                <img src="${qrImageUrl}" alt="eSewa QR Code" class="w-full max-w-xs my-4 rounded-lg">
+                <button id="download-qr-btn" class="w-full btn btn-esewa my-2">Download QR</button>
+                <p class="font-bold text-lg mb-2">Important Rule:</p>
+                <p class="text-yellow-400">After payment, your diamonds or membership will be added to your Free Fire account within 5 minutes.</p>
+                <div class="mt-4 pt-4 border-t border-gray-600">
+                    <p class="text-sm text-gray-400 mb-2">Please upload a screenshot of your payment for confirmation.</p>
+                    <input type="file" id="screenshot-upload" class="w-full text-white bg-gray-700 rounded-md p-2 cursor-pointer">
+                    <button id="submit-screenshot-btn" class="mt-4 w-full btn btn-esewa">Submit Screenshot</button>
+                </div>
+            `;
+            showModal('Pay with Esewa', qrContent);
+        }
+
+        // Attach event listener to payment button
+        esewaBtn.addEventListener('click', handlePayment);
+
+        // Initial rendering of packages
+        document.addEventListener('DOMContentLoaded', renderPackages);
+    </script>
+
+</body>
+</html>
